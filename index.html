@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#2f6b56" />
+  <title>住まいと暮らしチェック（志木モデル）</title>
+  <style>
+    :root{
+      --bg:#f4f7f4;
+      --bg-soft:#edf4ef;
+      --card:#ffffff;
+      --line:#d8e2db;
+      --text:#1f2d27;
+      --muted:#5d6f64;
+
+      --main:#2f6b56;
+      --main-dark:#214d3f;
+      --main-soft:#dfeee7;
+
+      --accent:#5b9fe0;
+      --accent-dark:#3d7bb4;
+
+      --yes:#c94d4d;
+      --no:#3e9b58;
+      --sub:#6b756f;
+
+      --warn-bg:#fff4de;
+      --warn-line:#efd39a;
+      --warn-text:#7b5a13;
+
+      --copy-bg:#eef7f2;
+      --copy-line:#cfe1d6;
+
+      --tel-bg:#fff0d8;
+      --tel-text:#a85a00;
+
+      --shadow:0 16px 40px rgba(27,47,37,.08);
+      --radius-xl:30px;
+      --radius-lg:24px;
+      --radius-md:18px;
+      --max:860px;
+    }
+
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top, #f9fcfa 0%, #f3f7f4 38%, #ebf1ed 100%);
+    }
+
+    button,input,textarea{
+      font:inherit;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--max);
+      margin:0 auto;
+      padding:18px 14px 34px;
+    }
+
+    .shell{
+      background:rgba(255,255,255,.82);
+      backdrop-filter:blur(10px);
+      border:1px solid #e8efea;
+      border-radius:34px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .hero{
+      padding:22px 18px 20px;
+      background:linear-gradient(135deg,#edf7f1 0%, #e3f0e8 52%, #f4f8f5 100%);
+      border-bottom:1px solid var(--line);
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 14px;
+      border-radius:999px;
+      background:var(--main-soft);
+      color:var(--main-dark);
+      font-size:14px;
+      font-weight:800;
+      letter-spacing:.02em;
+      margin-bottom:12px;
+    }
+
+    h1{
+      margin:0 0 12px;
+      font-size:31px;
+      line-height:1.42;
+      text-align:center;
+      color:var(--main-dark);
+      letter-spacing:.02em;
+    }
+
+    .lead{
+      margin:0;
+      font-size:18px;
+      line-height:1.9;
+      color:#32443b;
+      white-space:pre-wrap;
+    }
+
+    .hero-note{
+      margin-top:14px;
+      padding:14px;
+      border-radius:18px;
+      background:rgba(255,255,255,.78);
+      border:1px solid var(--line);
+      font-size:15px;
+      line-height:1.8;
+      color:var(--muted);
+      white-space:pre-wrap;
+    }
+
+    .main{
+      padding:18px 14px 24px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid #e5ece7;
+      border-radius:var(--radius-xl);
+      padding:18px 14px 20px;
+      box-shadow:0 10px 24px rgba(31,45,39,.05);
+      margin-bottom:16px;
+    }
+
+    .card-title{
+      margin:0 0 12px;
+      font-size:24px;
+      line-height:1.5;
+      color:var(--main-dark);
+      font-weight:800;
+    }
+
+    .progress-row{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:center;
+      margin-bottom:10px;
+    }
+
+    .progress-label{
+      font-size:15px;
+      color:var(--muted);
+      font-weight:700;
+    }
+
+    .progress-count{
+      font-size:17px;
+      color:var(--main-dark);
+      font-weight:800;
+    }
+
+    .bar{
+      height:14px;
+      background:#e1e8e3;
+      border-radius:999px;
+      overflow:hidden;
+      margin-bottom:16px;
+    }
+
+    .bar-in{
+      height:100%;
+      width:28%;
+      background:linear-gradient(90deg,var(--main),#5da181);
+      border-radius:999px;
+    }
+
+    .chip{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background:var(--main-soft);
+      color:var(--main-dark);
+      font-size:15px;
+      font-weight:800;
+      margin-bottom:12px;
+    }
+
+    .question-box{
+      background:linear-gradient(180deg,#fbfdfb 0%, #f5f9f6 100%);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:18px 16px;
+    }
+
+    .question-text{
+      margin:0;
+      font-size:28px;
+      line-height:1.78;
+      font-weight:800;
+      color:#23322b;
+      letter-spacing:.01em;
+      white-space:pre-wrap;
+    }
+
+    .subtext{
+      margin-top:12px;
+      font-size:16px;
+      line-height:1.8;
+      color:var(--muted);
+      white-space:pre-wrap;
+    }
+
+    .btn-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      margin-top:18px;
+    }
+
+    button{
+      width:100%;
+      border:none;
+      border-radius:22px;
+      min-height:72px;
+      padding:18px 14px;
+      font-size:27px;
+      font-weight:800;
+      cursor:pointer;
+      appearance:none;
+      -webkit-appearance:none;
+      -webkit-tap-highlight-color:transparent;
+      box-shadow:none;
+      transition:transform .05s ease, opacity .12s ease;
+    }
+
+    button:active{transform:scale(.99)}
+    button:focus{outline:none}
+
+    .yes-btn{
+      background:linear-gradient(180deg,#d75f5f 0%, var(--yes) 100%);
+      color:#fff;
+    }
+
+    .no-btn{
+      background:linear-gradient(180deg,#4cab68 0%, var(--no) 100%);
+      color:#fff;
+    }
+
+    .primary-btn{
+      background:linear-gradient(180deg,#68aae7 0%, var(--accent) 100%);
+      color:#fff;
+    }
+
+    .secondary-btn{
+      background:#eef3ef;
+      border:1px solid var(--line);
+      color:#44534a;
+      min-height:58px;
+      font-size:21px;
+    }
+
+    .sub-actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+
+    .hero-actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:16px;
+    }
+
+    .hidden{display:none !important}
+
+    .summary{
+      background:linear-gradient(135deg,#e7f3eb 0%, #dceddf 100%);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:18px 16px;
+      margin-bottom:14px;
+    }
+
+    .summary-top{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+      margin-bottom:14px;
+    }
+
+    .summary-title{
+      font-size:26px;
+      line-height:1.45;
+      font-weight:800;
+      color:var(--main-dark);
+      margin:0;
+      white-space:pre-wrap;
+    }
+
+    .score{
+      white-space:nowrap;
+      background:rgba(255,255,255,.82);
+      border:1px solid rgba(47,107,86,.14);
+      color:var(--main-dark);
+      font-size:17px;
+      font-weight:800;
+      padding:10px 14px;
+      border-radius:999px;
+    }
+
+    .mini-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .mini-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+    }
+
+    .mini-label{
+      font-size:14px;
+      color:var(--muted);
+      font-weight:800;
+      margin-bottom:4px;
+    }
+
+    .mini-value{
+      font-size:22px;
+      line-height:1.55;
+      color:var(--main-dark);
+      font-weight:800;
+      white-space:pre-wrap;
+    }
+
+    .section-box{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:16px 14px;
+      margin-top:14px;
+    }
+
+    .section-box h3{
+      margin:0 0 10px;
+      font-size:22px;
+      line-height:1.5;
+      color:var(--main-dark);
+      font-weight:800;
+    }
+
+    .section-box p{
+      margin:0;
+      font-size:18px;
+      line-height:1.9;
+      white-space:pre-wrap;
+    }
+
+    .risk-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .risk-card{
+      background:#fbfcfb;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+    }
+
+    .risk-title{
+      font-size:20px;
+      color:var(--main-dark);
+      font-weight:800;
+      margin-bottom:6px;
+    }
+
+    .risk-score{
+      font-size:15px;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+
+    .meter{
+      height:12px;
+      background:#e3e9e4;
+      border-radius:999px;
+      overflow:hidden;
+      margin-bottom:10px;
+    }
+
+    .meter-in{
+      height:100%;
+      background:linear-gradient(90deg,var(--main),#5ea583);
+      border-radius:999px;
+    }
+
+    .action-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    .num{
+      width:36px;
+      height:36px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:999px;
+      background:var(--main-soft);
+      color:var(--main-dark);
+      font-size:18px;
+      font-weight:900;
+      margin-bottom:8px;
+    }
+
+    .ai-box{
+      background:linear-gradient(180deg,#f2f8f4 0%, #ebf5ef 100%);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:16px 14px;
+    }
+
+    .ai-badge{
+      display:inline-block;
+      padding:7px 10px;
+      border-radius:999px;
+      background:#d6eadf;
+      color:var(--main-dark);
+      font-size:13px;
+      font-weight:800;
+      margin-bottom:8px;
+    }
+
+    .copy-wrap{
+      background:var(--copy-bg);
+      border:1px solid var(--copy-line);
+      border-radius:22px;
+      padding:16px 14px;
+    }
+
+    .copy-wrap textarea{
+      width:100%;
+      min-height:220px;
+      resize:vertical;
+      border:1px solid var(--copy-line);
+      border-radius:16px;
+      padding:14px;
+      font-size:18px;
+      line-height:1.8;
+      background:#fff;
+      color:var(--text);
+    }
+
+    .banner-link{
+      display:block;
+      text-decoration:none;
+      border-radius:18px;
+      padding:18px 16px;
+      margin-top:10px;
+      font-weight:800;
+      font-size:20px;
+      line-height:1.6;
+    }
+
+    .banner-line{
+      background:linear-gradient(180deg,#1bd760 0%, #06c755 100%);
+      color:#fff;
+    }
+
+    .banner-youtube{
+      background:linear-gradient(180deg,#ff5a5a 0%, #e21f1f 100%);
+      color:#fff;
+    }
+
+    .banner-tel{
+      background:linear-gradient(180deg,#ffefcf 0%, #ffe2b0 100%);
+      color:#8d4f00;
+      border:1px solid #f2d2a0;
+    }
+
+    .footer-note{
+      margin-top:12px;
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.8;
+      white-space:pre-wrap;
+    }
+
+    .warn-box{
+      background:var(--warn-bg);
+      border:1px solid var(--warn-line);
+      border-radius:18px;
+      padding:14px;
+      color:var(--warn-text);
+      font-size:17px;
+      line-height:1.8;
+    }
+
+    @media (max-width:640px){
+      .wrap{padding:14px 10px 28px}
+      .hero{padding:18px 14px}
+      .main{padding:14px 10px 20px}
+      h1{font-size:27px}
+      .lead{font-size:17px}
+      .card-title{font-size:22px}
+      .question-text{font-size:24px;line-height:1.72}
+      .btn-grid,
+      .sub-actions,
+      .hero-actions,
+      .mini-grid,
+      .risk-grid{
+        grid-template-columns:1fr;
+      }
+      button{font-size:26px}
+      .summary-top{flex-direction:column}
+      .score{white-space:normal}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="shell">
+      <section class="hero">
+        <div class="badge">志木モデル DX</div>
+        <h1>住まいと暮らしチェック</h1>
+        <p class="lead">このチェックは、単に点数を出すためのものではありません。
+暮らし・健康・人とのつながり・住まい・将来準備の変化を整理し、
+「今どこに気をつけるべきか」「まず何を相談すればよいか」を見つけるための入口です。</p>
+        <div class="hero-note">30問を「はい / いいえ」で答えるだけです。
+途中で閉じても、この端末では続きから再開できます。</div>
+
+        <div class="hero-actions" id="startActions">
+          <button class="primary-btn" id="resumeBtn" type="button">つづきから再開</button>
+          <button class="primary-btn" id="startBtn" type="button">最初からはじめる</button>
+        </div>
+      </section>
+
+      <main class="main">
+        <section class="card" id="questionView">
+          <h2 class="card-title">質問に答える</h2>
+
+          <div class="progress-row">
+            <div class="progress-label">進み具合</div>
+            <div class="progress-count" id="progressCount">1 / 30</div>
+          </div>
+          <div class="bar"><div class="bar-in" id="progressBar"></div></div>
+
+          <div class="chip" id="domainLabel">住宅・相続</div>
+
+          <div class="question-box">
+            <p class="question-text" id="questionText">この家を将来どうするかについて、家族との話し合いが不足している</p>
+            <div class="subtext">今の暮らしや住まいの将来について、少しでも気になることがあれば、その感覚で答えてください。</div>
+          </div>
+
+          <div class="btn-grid">
+            <button class="yes-btn" id="yesBtn" type="button">はい</button>
+            <button class="no-btn" id="noBtn" type="button">いいえ</button>
+          </div>
+
+          <div class="sub-actions">
+            <button class="secondary-btn" id="backBtn" type="button">← 戻る</button>
+            <button class="secondary-btn" id="restartBtn" type="button">最初からやり直す</button>
+          </div>
+        </section>
+
+        <section class="card hidden" id="resultView">
+          <h2 class="card-title">チェック結果</h2>
+
+          <div class="summary">
+            <div class="summary-top">
+              <p class="summary-title" id="summaryTitle">今の暮らしの中で、いくつか整理しておきたい点があります。</p>
+              <div class="score" id="totalScore">16 / 30点</div>
+            </div>
+
+            <div class="mini-grid">
+              <div class="mini-card">
+                <div class="mini-label">判定</div>
+                <div class="mini-value" id="judgeText">要相談</div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-label">特に注意したい分野</div>
+                <div class="mini-value" id="topAreaText">生活機能</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-box">
+            <h3>特に注意したい2分野</h3>
+            <div class="risk-grid" id="riskGrid"></div>
+          </div>
+
+          <div class="section-box">
+            <h3>今やること 3つ</h3>
+            <div id="actionsWrap"></div>
+          </div>
+
+          <div class="section-box">
+            <h3>AIコメント</h3>
+            <div class="ai-box">
+              <div class="ai-badge">AI整理メッセージ</div>
+              <p id="aiCommentText">暮らしのいくつかの領域で変化が重なり始めています。今はまだ大きく崩れる前の段階ですが、このまま先送りすると、暮らしだけでなく家のことも後回しになりやすくなります。今のうちに状況を整理し、相談先を持っておくことが大切です。</p>
+            </div>
+          </div>
+
+          <div class="section-box">
+            <h3>今の状態</h3>
+            <p id="stateText">このチェックで大切なのは、点数そのものではなく、どこで判断が止まりやすくなっているかに気づくことです。</p>
+          </div>
+
+          <div class="section-box hidden" id="warnBox">
+            <h3>注意</h3>
+            <div class="warn-box" id="warnText">かなり高いリスクが見られます。家族だけで抱え込まず、できるだけ早く第三者と一緒に整理を始めることが大切です。</div>
+          </div>
+
+          <div class="section-box">
+            <h3>LINE送信用コメント</h3>
+            <div class="copy-wrap">
+              <textarea id="shareText" readonly></textarea>
+              <div class="footer-note">この文章をコピーして、そのまま相談先や家族への共有に使えます。</div>
+            </div>
+            <button class="primary-btn" id="copyBtn" type="button">結果をコピーする</button>
+            <a class="banner-link banner-line" id="lineLink" href="#" target="_blank" rel="noopener noreferrer">町内会LINEを開く</a>
+          </div>
+
+          <div class="section-box">
+            <h3>相談先</h3>
+            <p id="consultText">志木モデルでは、社会福祉士がハブとなって、必要に応じて保健師・主任ケアマネジャー・医療・介護・住まい・法律・金融などへつなぐ考え方を重視します。</p>
+            <div id="consultLinks"></div>
+          </div>
+
+          <div class="section-box">
+            <h3>関連導線</h3>
+            <a class="banner-link banner-youtube" id="youtubeLink" href="#" target="_blank" rel="noopener noreferrer">志木モデルYouTubeチャンネル</a>
+          </div>
+
+          <div class="sub-actions">
+            <button class="secondary-btn" id="retryBtn" type="button">もう一度チェックする</button>
+            <button class="secondary-btn" id="topBtn" type="button">上に戻る</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // 既存のJSに合わせて必要なら書き換えてください
+    const sampleQuestions = [
+      {domain:"住宅・相続", text:"この家を将来どうするかについて、家族との話し合いが不足している"},
+      {domain:"人間関係・孤立", text:"近所に、ちょっとした困りごとを気軽に頼める相手がいない"},
+      {domain:"生活機能", text:"ゴミ出しや掃除など、当たり前の家事が少し面倒になり始めている"}
+    ];
+
+    let current = 0;
+    let answers = [];
+
+    const progressCount = document.getElementById('progressCount');
+    const progressBar = document.getElementById('progressBar');
+    const domainLabel = document.getElementById('domainLabel');
+    const questionText = document.getElementById('questionText');
+
+    const questionView = document.getElementById('questionView');
+    const resultView = document.getElementById('resultView');
+
+    function renderQuestion() {
+      const q = sampleQuestions[current];
+      progressCount.textContent = `${current + 1} / 30`;
+      progressBar.style.width = `${((current + 1) / 30) * 100}%`;
+      domainLabel.textContent = q.domain;
+      questionText.textContent = q.text;
+      questionView.classList.remove('hidden');
+      resultView.classList.add('hidden');
+    }
+
+    function renderResult() {
+      questionView.classList.add('hidden');
+      resultView.classList.remove('hidden');
+
+      document.getElementById('summaryTitle').textContent = '今の暮らしの中で、いくつか整理しておきたい点があります。';
+      document.getElementById('totalScore').textContent = '16 / 30点';
+      document.getElementById('judgeText').textContent = '要相談';
+      document.getElementById('topAreaText').textContent = '生活機能';
+
+      const riskGrid = document.getElementById('riskGrid');
+      riskGrid.innerHTML = `
+        <div class="risk-card">
+          <div class="risk-title">生活機能</div>
+          <div class="risk-score">4 / 5</div>
+          <div class="meter"><div class="meter-in" style="width:80%"></div></div>
+          <p>家事や移動、住まいの維持管理の負担が重なり、住み続ける力が落ち始めている可能性があります。</p>
+        </div>
+        <div class="risk-card">
+          <div class="risk-title">健康</div>
+          <div class="risk-score">3 / 5</div>
+          <div class="meter"><div class="meter-in" style="width:60%"></div></div>
+          <p>体調や意欲の変化が続くと、生活全体の安定や住まい方の判断にも影響しやすくなります。</p>
+        </div>
+      `;
+
+      document.getElementById('actionsWrap').innerHTML = `
+        <div class="action-card">
+          <div class="num">1</div>
+          <p>掃除、買い物、段差、修繕など、どこが暮らしにくくなっているかを一つずつ整理する。</p>
+        </div>
+        <div class="action-card">
+          <div class="num">2</div>
+          <p>最近の体調の変化や疲れやすさ、薬の管理、通院状況を家族と共有する。</p>
+        </div>
+        <div class="action-card">
+          <div class="num">3</div>
+          <p>地域包括支援センターに相談し、社会福祉士を中心に今の状況を整理する。</p>
+        </div>
+      `;
+
+      document.getElementById('stateText').textContent =
+        'このチェックで大切なのは、点数そのものではなく、どこで判断が止まりやすくなっているかに気づくことです。';
+
+      document.getElementById('shareText').value =
+`【住まいと暮らしチェック 結果共有】
+
+総合判定：要相談（16/30点）
+特に注意したい分野：生活機能・健康
+
+生活機能の負担が強くなっており、家事や移動、住まいの管理に不安があります。
+まずは地域包括支援センターに相談し、今の状況を整理したいです。`;
+
+      document.getElementById('consultLinks').innerHTML = `
+        <a class="banner-link banner-tel" href="tel:0484718201">志木市高齢者あんしん相談センター（中央） 048-471-8201</a>
+        <a class="banner-link banner-tel" href="tel:0484713555">志木市高齢者あんしん相談センター（南部） 048-471-3555</a>
+        <a class="banner-link banner-tel" href="tel:0484714165">志木市高齢者あんしん相談センター（北部） 048-471-4165</a>
+      `;
+
+      document.getElementById('lineLink').href = 'https://lin.ee/kf5lGQ5';
+      document.getElementById('youtubeLink').href = 'https://www.youtube.com/@Shiki-Model';
+    }
+
+    document.getElementById('startBtn').addEventListener('click', function() {
+      current = 0;
+      answers = [];
+      renderQuestion();
+    });
+
+    document.getElementById('resumeBtn').addEventListener('click', function() {
+      renderQuestion();
+    });
+
+    document.getElementById('yesBtn').addEventListener('click', function() {
+      answers[current] = 1;
+      if (current >= sampleQuestions.length - 1) {
+        renderResult();
+      } else {
+        current++;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById('noBtn').addEventListener('click', function() {
+      answers[current] = 0;
+      if (current >= sampleQuestions.length - 1) {
+        renderResult();
+      } else {
+        current++;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById('backBtn').addEventListener('click', function() {
+      if (current > 0) current--;
+      renderQuestion();
+    });
+
+    document.getElementById('restartBtn').addEventListener('click', function() {
+      current = 0;
+      answers = [];
+      renderQuestion();
+    });
+
+    document.getElementById('retryBtn').addEventListener('click', function() {
+      current = 0;
+      answers = [];
+      renderQuestion();
+    });
+
+    document.getElementById('topBtn').addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async function() {
+      const ta = document.getElementById('shareText');
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      try {
+        await navigator.clipboard.writeText(ta.value);
+        alert('結果をコピーしました。');
+      } catch (e) {
+        document.execCommand('copy');
+        alert('結果をコピーしました。');
+      }
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
